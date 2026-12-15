@@ -15,7 +15,7 @@ import java.util.Set;
  */
 public class Problem399 {
 
-    public static void main(String[] args) {
+    static void main() {
 
         List<List<String>> equations = new ArrayList<>();
         equations.add(List.of("a", "b"));
@@ -45,7 +45,7 @@ public class Problem399 {
             double reverseValue = 1 / value;
             graph.computeIfAbsent(equation.get(0), v -> new ArrayList<>()).add(new Pair<>(equation.get(1), value));
             graph.computeIfAbsent(equation.get(1), v -> new ArrayList<>()).add(new Pair<>(equation.get(0),
-                reverseValue));
+                    reverseValue));
         }
         double[] result = new double[queries.size()];
         for (int i = 0; i < queries.size(); i++) {
@@ -87,7 +87,7 @@ public class Problem399 {
         return -1.0;
     }
 
-    public class Pair<L, R> {
+    public static class Pair<L, R> {
 
         public final L left;
         public final R right;
