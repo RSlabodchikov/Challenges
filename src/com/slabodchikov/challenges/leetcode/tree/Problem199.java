@@ -9,7 +9,7 @@ import java.util.*;
  */
 public class Problem199 {
 
-    public static void main(String[] args) {
+    static void main() {
         Integer[] vals = new Integer[]{1, 2};
         System.out.println(rightSideView(TreeNode.fromArray(vals)));
     }
@@ -18,30 +18,30 @@ public class Problem199 {
         if (root == null) {
             return Collections.emptyList();
         }
-        Queue<Pair<TreeNode, Integer>> queue = new LinkedList<>();
-        queue.add(new Pair<>(root, 0));
-        Map<Integer, Integer> map = new HashMap<>();
-        while (!queue.isEmpty()) {
-            Pair<TreeNode, Integer> pair = queue.poll();
-            map.put(pair.right, pair.left.val);
-            if (pair.left.left != null) {
-                queue.add(new Pair<>(pair.left.left, pair.right + 1));
+        List<Integer> result = new ArrayList<>();
+        Deque<Pair<TreeNode, Integer>> nodesQueue = new ArrayDeque<>();
+        nodesQueue.add(new Pair<>(root, 0));
+        int currentDepth = -1;
+        while (!nodesQueue.isEmpty()) {
+            var current = nodesQueue.poll();
+            if (current.right > currentDepth) {
+                currentDepth++;
+                result.add(current.left.val);
+            } else {
+                result.set(currentDepth, current.left.val);
             }
-            if (pair.left.right != null) {
-                queue.add(new Pair<>(pair.left.right, pair.right + 1));
+
+            if (current.left.left != null) {
+                nodesQueue.add(new Pair<>(current.left.left, current.right + 1));
+            }
+            if (current.left.right != null) {
+                nodesQueue.add(new Pair<>(current.left.right, current.right + 1));
             }
         }
 
-        return new ArrayList<>(map.values());
+        return result;
     }
 
-    static class Pair<L, R> {
-        L left;
-        R right;
-
-        public Pair(L left, R right) {
-            this.left = left;
-            this.right = right;
-        }
+    private record Pair<L, R>(L left, R right) {
     }
 }
