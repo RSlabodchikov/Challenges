@@ -1,4 +1,4 @@
-package com.slabodchikov.challenges.leetcode;
+package com.slabodchikov.challenges.leetcode.array;
 
 import java.util.Arrays;
 
